@@ -18,7 +18,7 @@ channel, not by how big the channel is.
 Paste this into Claude:
 
 ```
-https://github.com/Jakeschincariol/youtube-agent-skill
+https://github.com/sujalsarode09092005-ai/youtube-agent-skill
 
 Install this skill, then confirm /yt-script works.
 ```
@@ -26,14 +26,14 @@ Install this skill, then confirm /yt-script works.
 Or do it yourself, in Claude Code:
 
 ```bash
-git clone https://github.com/Jakeschincariol/youtube-agent-skill.git
+git clone https://github.com/sujalsarode09092005-ai/youtube-agent-skill.git
 cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
 ```
 
 Or as a plugin:
 
 ```
-/plugin marketplace add Jakeschincariol/youtube-agent-skill
+/plugin marketplace add sujalsarode09092005-ai/youtube-agent-skill
 /plugin install youtube-agent
 ```
 
@@ -121,6 +121,22 @@ touches your credentials.
 **Nothing invents a number.** If a skill wants a figure it does not have, it asks you for it or
 writes the line without it.
 
+## Working on this repo
+
+`skills/` is the only copy to edit. This repo also carries a project-local install in
+`.claude/skills/`, so the skills work when you open the repo itself in Claude Code. That folder is
+generated: after you change anything in `skills/`, run
+
+```bash
+python3 scripts/sync_skills.py          # copy skills/ into .claude/skills/
+python3 scripts/sync_skills.py --check  # exit 1 if the two have drifted
+```
+
+and commit both. A GitHub Action runs the check on every push and pull request.
+
 ## Licence
 
 MIT. Use it, change it, ship it.
+
+Based on [the original YouTube agent skill pack](https://github.com/Jakeschincariol/youtube-agent-skill)
+by Jake Schincariol, used under its MIT licence.
