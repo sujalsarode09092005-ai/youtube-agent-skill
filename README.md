@@ -1,6 +1,6 @@
 # The YouTube agent skill
 
-Eleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
+Twelve Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
 connect.
 
 One of them writes your script off 21 hook formulas and scores the hook before you waste a take on
@@ -38,7 +38,7 @@ Or as a plugin:
 ```
 
 Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude
-Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the six
+Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the seven
 Python tools, which is most of the point of `/yt-script`, `/yt-retention` and `/yt-edit`, but the
 rest works.
 
@@ -47,10 +47,11 @@ Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
 my voice.md from these". Every skill reads that file. It matters more here than anywhere else,
 because you have to say the words out loud.
 
-## The eleven
+## The twelve
 
 | command | what it does |
 | --- | --- |
+| `/yt-video` | Runs the nine per-video skills in order on one video, idea to retention, with each stage handing its file to the next. [See below](#one-video-start-to-finish). |
 | `/yt-script` | One idea into a script. Five hooks off [21 formulas](skills/yt-script/hooks.json), scored, then the spoken script with the retention beats marked. |
 | `/yt-package` | Title and thumbnail as one pairing, linted for truncation, duplication and vagueness. |
 | `/yt-edit` | A transcript into an edit decision list: dead air, filler cues, retakes, with timecodes. |
@@ -63,7 +64,22 @@ because you have to say the words out loud.
 | `/yt-chapters` | Chapters from a transcript, validated against YouTube's own rules so they render. |
 | `/yt-audit` | The whole channel, ending in ONE fix rather than twenty. |
 
-## The six tools
+## One video, start to finish
+
+`/yt-video` connects the nine skills that work on a single video (`/yt-plan` and `/yt-audit` work on
+the whole channel, so they stay separate). Each video gets a folder,
+`~/.claude/youtube/videos/<slug>/`, and every stage writes one file there that the next stage
+reads: `script.md` feeds `/yt-package`, the transcript and `edl.md` feed `/yt-chapters` and
+`/yt-shorts`, `package.md` and `chapters.md` feed `/yt-seo`, and `retention.md` names what to fix
+on the next video. It stops at every gate, and
+when it needs you to record, upload or export something.
+
+```bash
+python3 skills/yt-video/pipeline.py new "the idea"      # start a video
+python3 skills/yt-video/pipeline.py status              # what each video is waiting on
+```
+
+## The seven tools
 
 Every one of these runs on a clean Python 3 with no dependencies. They are the reason the skills are
 not just prompts.
@@ -75,6 +91,7 @@ python3 skills/yt-edit/deadair.py transcript.srt               # edit decision l
 python3 skills/yt-chapters/chapters.py transcript.srt          # validated chapters
 python3 skills/yt-retention/retention.py retention.csv         # where they left, and why
 python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own-channel multiple
+python3 skills/yt-video/pipeline.py status                     # which stage each video is on
 ```
 
 ## The fine print
