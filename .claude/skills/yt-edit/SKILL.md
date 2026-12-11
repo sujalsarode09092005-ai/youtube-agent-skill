@@ -25,7 +25,11 @@ track YouTube generates on an unlisted upload all work. Do not guess at timings.
   Cutting flush against speech is what makes a tightened take sound gasping.
 - **FILLER** - cues that are nothing but "um", "so yeah", "basically".
 - **REPEAT** - a sentence restarted. Compared against the last cue that was actually speech, not
-  the literal previous cue, because most retakes have an "um" between the two attempts.
+  the literal previous cue, because most retakes have an "um" between the two attempts. The second
+  take rarely matches word for word, so the first eight words of each are compared after dropping
+  lead-ins ("so", "okay") and expanding contractions: a shared start of three or more words counts,
+  and so does an opening that mostly lines up with a word swapped or dropped ("here is the cheapest
+  microphone setup I'd" then "okay here's the cheapest mic setup I would"). The earlier take is cut.
 
 ## What it will not do
 

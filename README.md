@@ -94,6 +94,21 @@ python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own
 python3 skills/yt-video/pipeline.py status                     # which stage each video is on
 ```
 
+`samples/` holds one input for each tool - a short transcript (as `.srt`, `.vtt` and whisper
+`.json`) with dead air, filler and two retakes in it, a retention export, a swipe file, hooks and
+titles - so you can try any of them before you have your own:
+
+```bash
+python3 skills/yt-edit/deadair.py samples/transcript.srt
+python3 skills/yt-retention/retention.py samples/retention.csv --duration 78.6 --transcript samples/transcript.srt
+```
+
+The tests run on the standard library too, and on every push:
+
+```bash
+python3 -m unittest discover -s tests      # or: python3 -m pytest tests
+```
+
 ## The fine print
 
 The part most packs leave out.
